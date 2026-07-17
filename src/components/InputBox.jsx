@@ -10,22 +10,19 @@ function InputBox({
     amountDisabled = false,
     currencyDisabled = false,
 }) {
-
     const amountInputId = useId();
 
     return (
-        <div className="bg-white p-4 rounded-lg text-sm flex flex-col gap-3">
-
+        <div className="bg-white p-4 rounded-xl text-sm flex flex-col gap-4">
             {/* Top Label */}
-            <p className="text-black/60 font-medium">
+            <p className="text-black/60 font-semibold text-center">
                 {label}
             </p>
 
             {/* Content */}
-            <div className="flex justify-between items-center gap-4">
-
+            <div className="flex flex-col sm:flex-row justify-between gap-4">
                 {/* Amount */}
-                <div className="w-1/2">
+                <div className="w-full sm:w-1/2">
                     <label
                         htmlFor={amountInputId}
                         className="text-black/60 mb-2 inline-block"
@@ -35,7 +32,7 @@ function InputBox({
 
                     <input
                         id={amountInputId}
-                        className="outline-none w-full bg-transparent py-1.5"
+                        className="outline-none w-full bg-transparent py-2 border-b border-gray-300"
                         type="number"
                         placeholder="Amount"
                         disabled={amountDisabled}
@@ -48,13 +45,13 @@ function InputBox({
                 </div>
 
                 {/* Currency */}
-                <div className="w-1/2 flex flex-wrap justify-end text-right">
-                    <p className="text-black/60 w-full mb-2">
-                        Currency Type
-                    </p>
+                <div className="w-full sm:w-1/2">
+                    <label className="text-black/60 mb-2 inline-block">
+                        Currency
+                    </label>
 
                     <select
-                        className="rounded-lg px-2 py-1 bg-gray-100 cursor-pointer outline-none"
+                        className="w-full rounded-lg px-3 py-2 bg-gray-100 outline-none cursor-pointer"
                         value={selectedCurrency}
                         onChange={(e) =>
                             onCurrencyChange &&
@@ -72,7 +69,6 @@ function InputBox({
                         ))}
                     </select>
                 </div>
-
             </div>
         </div>
     );
